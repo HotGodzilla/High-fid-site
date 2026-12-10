@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Humber Room — Order Ahead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=Michroma&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=4">
+</head>
+<body>
+  <div class="phone" id="phone">
+    <!-- Polite live region for order status and toast announcements -->
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Floating toast notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Cart icon: always reachable, top-right of every screen -->
+    <a href="#cart" id="cart-fab" class="cart-fab" aria-label="Open cart" hidden>
+      <svg class="cart-fab-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="9.5" cy="19.5" r="1.5" fill="currentColor"/>
+        <circle cx="17" cy="19.5" r="1.5" fill="currentColor"/>
+      </svg>
+      <span class="cart-badge" id="cart-badge" hidden>0</span>
+    </a>
+
+    <!-- Main scrollable viewport inside the phone -->
+    <main class="phone-main" id="phone-main">
+      <!-- Screen 1: Welcome -->
+      <section class="screen" id="screen-welcome" aria-labelledby="welcome-heading" hidden></section>
+
+      <!-- Screen 2: Today's Menu -->
+      <section class="screen" id="screen-menu" aria-labelledby="menu-heading" hidden></section>
+
+      <!-- Screen 3: Dish Detail -->
+      <section class="screen" id="screen-dish" aria-labelledby="dish-heading" hidden></section>
+
+      <!-- Screen 4: Cart / Checkout -->
+      <section class="screen" id="screen-cart" aria-labelledby="cart-heading" hidden></section>
+
+      <!-- Screen 5: Order Tracker -->
+      <section class="screen" id="screen-order" aria-labelledby="order-heading" hidden></section>
+
+      <!-- Screen 6: Rate Chef -->
+      <section class="screen" id="screen-rate" aria-labelledby="rate-heading" hidden></section>
+
+      <!-- Screen 7: Orders -->
+      <section class="screen" id="screen-orders" aria-labelledby="orders-heading" hidden></section>
+
+      <!-- Screen 8: Chefs Leaderboard -->
+      <section class="screen" id="screen-chefs" aria-labelledby="chefs-heading" hidden></section>
+
+      <!-- Screen 9: Chef Profile -->
+      <section class="screen" id="screen-chef" aria-labelledby="chef-heading" hidden></section>
+
+      <!-- Screen 10: Profile -->
+      <section class="screen" id="screen-profile" aria-labelledby="profile-heading" hidden></section>
+    </main>
+
+    <!-- Login modal for guests attempting to order or rate -->
+    <div id="login-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="login-modal-title" hidden>
+      <div class="modal-card">
+        <h2 id="login-modal-title" class="section-heading">Log in with Humber</h2>
+        <p class="caption text-slate">Enter your first name so the kitchen knows who is picking up.</p>
+        <form id="modal-login-form" class="stack-12">
+          <label class="field-label" for="modal-name-input">First name</label>
+          <input id="modal-name-input" class="input" type="text" maxlength="32" placeholder="e.g. Pasha" required autocomplete="given-name">
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="modal-cancel-btn">Cancel</button>
+            <button type="submit" class="btn-primary">Continue</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="tab-bar" id="tab-bar" aria-label="Main navigation" hidden>
+      <ul class="tab-list">
+        <li>
+          <a href="#menu" class="tab-item" data-tab="menu">
+            <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="tab-label">Menu</span>
+          </a>
+        </li>
+        <li>
+          <a href="#orders" class="tab-item" data-tab="orders">
+            <span class="tab-icon-wrap">
+              <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 7h12l-1 13H7L6 7zM9 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              <span class="tab-dot" id="orders-active-dot" hidden aria-label="Active order"></span>
+            </span>
+            <span class="tab-label">Orders</span>
+          </a>
+        </li>
+        <li>
+          <a href="#chefs" class="tab-item" data-tab="chefs">
+            <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span class="tab-label">Chefs</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile" class="tab-item" data-tab="profile">
+            <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M5 20a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="tab-label">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script defer src="js/data.js?v=4"></script>
+  <script defer src="js/app.js?v=4"></script>
+</body>
+</html>
